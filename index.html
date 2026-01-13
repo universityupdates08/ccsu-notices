@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chaudhary Charan Singh University, Meerut</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+header {
+    background: #003366;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+.notice {
+    background: white;
+    margin: 12px;
+    padding: 12px;
+    border-left: 4px solid #003366;
+}
+.notice h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+.notice p {
+    margin: 0;
+    font-size: 13px;
+}
+.notice a {
+    display: inline-block;
+    margin-top: 6px;
+    color: #003366;
+    font-weight: bold;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>CCSU Notices</h2>
+  <p>Official university notifications</p>
+</header>
+
+<div id="notices"></div>
+
+<script>
+const API = "https://ccs.universityupdates08.workers.dev"; // 👈 replace
+
+fetch(API)
+.then(r => r.json())
+.then(d => {
+    const list = d.data || [];
+    const box = document.getElementById("notices");
+
+    if (!list.length) {
+        box.innerHTML = "<p style='padding:10px'>No notices available</p>";
+        return;
+    }
+
+    list.forEach(n => {
+        box.innerHTML += `
+        <div class="notice">
+            <h3>${n.title}</h3>
+            <p>${n.publish_date || ""}</p>
+            ${n.file_path ? `<a href="${n.file_path}" target="_blank">View Notice</a>` : ""}
+        </div>`;
+    });
+})
+.catch(() => {
+    document.getElementById("notices").innerHTML =
+    "<p style='padding:10px'>Unable to load notices</p>";
+});
+</script>
+
+</body>
+</html>
